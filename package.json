@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-motion-graph-reader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Velocity-time graph reader: acceleration, displacement, distance and position, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
