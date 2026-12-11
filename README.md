@@ -8,16 +8,16 @@ Live page: <https://amerkarim114-hab.github.io/Amer-Karim-Motion-Graph-Reader/>
 
 ## How to use it
 
-Write one point per line, time then velocity, in order of increasing time:
+Write the points as "time velocity", separated by semicolons, in order of
+increasing time:
 
 ```
-0 0
-2 10
-4 10
-6 0
+0 0; 2 10; 4 10; 6 0
 ```
 
-That graph speeds up for 2 s, holds 10 m/s for 2 s, then stops over 2 s.
+That graph speeds up for 2 s, holds 10 m/s for 2 s, then stops over 2 s. The
+library also accepts newlines (one point per line) and commas, which is what the
+tests use.
 
 ## What it gets right, and where it is easy to go wrong
 
