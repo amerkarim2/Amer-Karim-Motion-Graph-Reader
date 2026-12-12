@@ -2,11 +2,9 @@
   "name": "amer-karim-motion-graph-reader",
   "version": "1.0.0",
   "private": true,
-  "description": "Velocity-time graph reader: acceleration, displacement, distance and position, by Amer Karim",
+  "description": "Motion graphs by Amer Karim: points read off a displacement-time or a velocity-time graph turned into the velocities, the accelerations, the distance and the displacement they describe, with the case where a velocity turns round",
   "type": "commonjs",
-  "scripts": {
-    "test": "node --test"
-  },
+  "scripts": { "test": "node --test" },
   "license": "MIT",
   "author": "Amer Karim"
 }

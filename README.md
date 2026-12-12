@@ -1,70 +1,58 @@
 # Amer Karim — Motion Graph Reader
 
-Type the points of a velocity-time graph and the page reads the motion off it:
-the acceleration on each straight piece, the displacement, the distance
-travelled, the average velocity and the average speed.
+Reading motion graphs as a working page: the points taken off a displacement-time or a velocity-time graph,
+turned into the velocity or acceleration of each straight piece, the distance and the displacement of the whole
+journey, and the cases a student is asked about, such as standing still and turning round.
 
-Live page: <https://amerkarim114-hab.github.io/Amer-Karim-Motion-Graph-Reader/>
+Live page: <https://amerkarim2.github.io/Amer-Karim-Motion-Graph-Reader/>
 
-## How to use it
+Every number on the page comes from `lib.js`, the same file the test suite runs, so the page and the tests
+cannot drift apart.
 
-Write the points as "time velocity", separated by semicolons, in order of
-increasing time:
+## What it does
 
-```
-0 0; 2 10; 4 10; 6 0
-```
+- **A displacement-time graph**: the slope of each piece is the velocity on it, the change in height is the
+  displacement, and the page reports the total displacement, the distance, the average velocity and the average
+  speed, plus whether the body stood still at any point.
+- **A velocity-time graph**: the area under each piece is the displacement on it, the slope is the acceleration,
+  and the same totals are reported, with a flag for the journey that turned round, where the distance is larger
+  than the displacement.
+- **Distance against displacement**, kept apart on purpose, because a graph that goes up and comes back down has
+  a displacement of zero and a distance that is not zero.
+- **Each piece listed** with its times, so the answer can be checked against the graph by hand.
+- Refusals: fewer than two points, times that are not strictly increasing, a point that is not a pair, text
+  where a number belongs, and a graph type that is not one of the two.
 
-That graph speeds up for 2 s, holds 10 m/s for 2 s, then stops over 2 s. The
-library also accepts newlines (one point per line) and commas, which is what the
-tests use.
+## Worked cases
 
-## What it gets right, and where it is easy to go wrong
+- Up to 10 m in 2 s, still for 2 s, back to 0 in 2 s: displacement 0, distance 20 m, average velocity 0, average
+  speed 3.33 m/s, and the page says the body stood still.
+- 0 to 10 m/s in 2 s then held for 2 s: displacement 30 m and average velocity 7.5 m/s.
+- 4 m/s for 2 s then −4 m/s for 2 s: displacement 0 but distance 16 m, with the reversal flagged.
 
-The one place students lose marks is the difference between distance and
-displacement. The page computes them separately and never mixes them up: on a
-graph that crosses the time axis, the displacement can be zero while the
-distance is not, and the page says which is which.
+## What it does not do
 
-- **Displacement** is the area under the graph with its sign, so a piece below
-  the axis takes away from the total.
-- **Distance** is the area with the sign thrown away, so the trip back adds to
-  the total.
-- **Average velocity** is displacement over time; **average speed** is distance
-  over time. They are equal only when the graph never crosses the axis.
-
-Each straight piece is also named: speeding up, slowing down, constant
-velocity, at rest, or turning around.
+Straight pieces only: a curved graph is read as the straight lines between the points you give it, which is
+exactly what a table of readings from an experiment is. No curve fitting, no interpolation between the points,
+and no units conversion.
 
 ## Why the numbers can be trusted
 
-`lib.js` holds the maths and is loaded by both the page and the test suite. The
-suite checks a steady acceleration, constant velocity, standing still, a graph
-that turns around (displacement 0, distance 5 m), a graph that slows to a stop,
-a four-part graph that adds up to 40 m, velocity at a time, displacement over a
-sub-interval, and the positions built from the velocity graph. It also checks
-the refusals: one point, times that do not increase, a line that is not two
-numbers.
+`lib.js` holds the maths and is loaded by both the page and the suite. The suite checks the slopes and changes
+of a two-piece graph, the full reading of a there-and-back displacement graph, the area and mean of a velocity
+piece and the totals of a three-point one, the reversal case where distance and displacement part company, the
+accelerations of a speeding-up then steady graph, a purely negative displacement, every refusal, and that the
+file defines its global in a bare context with no module.
 
-## Run it
-
-```sh
-git clone https://github.com/amerkarim114-hab/Amer-Karim-Motion-Graph-Reader.git
-cd Amer-Karim-Motion-Graph-Reader
-node --test        # 11 tests, Node 18 or newer
 ```
-
-Open `index.html` in a browser for the page. No build step, no network calls.
+npm test
+```
 
 ## Files
 
-- `lib.js` — parsing, the segment analysis, interpolation and positions (UMD: `require("./lib.js")` in Node, `MotionLib` in the browser).
-- `index.html` — the page: read the graph, velocity at a time, displacement between two times, positions.
-- `test/motion-graph.test.mjs` — maths tests and page-wiring checks.
-- `.github/workflows/ci.yml` — runs the suite on Node 18, 20 and 22.
+- `lib.js` — the maths, no DOM, works in the page and in Node.
+- `index.html` — the page, two sections, Arabic labels, numbers isolated left to right.
+- `test/motion.test.mjs` — the suite.
+- `.github/workflows/ci.yml` — runs the suite on Node 18, 20 and 22 and checks the page still loads `lib.js`.
 
-## Licence
-
-MIT. See `LICENSE`.
-
-Built by Amer Karim.
+MIT licensed.
